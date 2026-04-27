@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:class="${theme == 'dark' ? 'dark-mode' : ''}">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Chế độ Giao diện</title>
+    <style>
+        /* Base styles (Light Mode) */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 30px;
+            transition: color 0.4s ease;
+        }
+
+        .theme-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .radio-group label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Dark Mode Styles */
+        html.dark-mode body {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        html.dark-mode .container {
+            background-color: #1e1e1e;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        html.dark-mode p {
+            color: #a0a0a0;
+        }
+
+        html.dark-mode button {
+            background-color: #bb86fc;
+            color: #000;
+        }
+
+        html.dark-mode button:hover {
+            background-color: #9965f4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>RikkeiMall</h1>
+    <p>Cài đặt giao diện của bạn</p>
+
+    <form class="theme-form" action="/change-theme" method="post">
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="theme" value="light" th:checked="${theme == 'light'}"> Sáng
+            </label>
+            <label>
+                <input type="radio" name="theme" value="dark" th:checked="${theme == 'dark'}"> Tối
+            </label>
+        </div>
+        <button type="submit">Lưu thiết lập</button>
+    </form>
+</div>
+
+</body>
+</html>
